@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HỌC TỐT 12 | Không gian học tập của bạn</title>
+  <meta name="description" content="Website hỗ trợ học tập và ôn thi dành cho học sinh lớp 12." />
+
+  <!-- FONT: Có thể đổi font tại đây -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* ===== BẢNG MÀU: chỉnh màu website tại đây ===== */
+      --navy: #082b49;
+      --blue: #0879b9;
+      --sky: #65c5e8;
+      --cream: #f7fbff;
+      --white: #ffffff;
+      --text: #17364d;
+      --muted: #d9edf7;
+      --accent: #b9e8f8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* ===== HERO / ẢNH NỀN ĐẦU TRANG =====
+       Thay URL ảnh tại background-image bằng ảnh của bạn.
+       Nên dùng ảnh ngang 1920x1080 hoặc lớn hơn. */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      color: var(--white);
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(4, 35, 61, .80), rgba(4, 70, 105, .42), rgba(4, 35, 61, .24)),
+        linear-gradient(0deg, rgba(3, 27, 48, .55), transparent 55%),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 72% 38%, rgba(108, 211, 244, .22), transparent 36%);
+      pointer-events: none;
+    }
+
+    /* ===== THANH ĐIỀU HƯỚNG ===== */
+    .navbar {
+      width: min(1180px, calc(100% - 48px));
+      margin: auto;
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid rgba(255,255,255,.24);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 190px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 12px;
+      /* Nếu chưa có logo, biểu tượng chữ HT12 sẽ hiện */
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: white;
+      background: rgba(255,255,255,.13);
+    }
+    .brand-name { font-weight: 700; letter-spacing: 2px; font-size: 14px; }
+    .brand-sub { font-size: 9px; letter-spacing: 2px; opacity: .76; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      opacity: .9;
+      transition: .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--accent); }
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,.75);
+      padding: 12px 17px;
+      border-radius: 2px;
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: white;
+      padding: 9px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* ===== NỘI DUNG CHÍNH TRÊN HERO ===== */
+    .hero-content {
+      width: min(1180px, calc(100% - 48px));
+      min-height: calc(100vh - 95px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.4fr .7fr;
+      align-items: end;
+      gap: 55px;
+      padding: 100px 0 72px;
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .eyebrow::after { content: ""; width: 48px; height: 1px; background: rgba(255,255,255,.7); }
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(48px, 6.2vw, 88px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 760px;
+    }
+    h1 em { color: #bfeeff; font-weight: 500; }
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-top: 1px solid rgba(255,255,255,.38);
+      margin-top: 42px;
+      padding-top: 18px;
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .hero-side { max-width: 310px; padding-bottom: 42px; }
+    .hero-side p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.9); margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 19px;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.75);
+      transition: .25s;
+    }
+    .btn-primary { color: var(--navy); background: #e8f8ff; border-color: #e8f8ff; }
+    .btn:hover { transform: translateY(-3px); background: white; color: var(--navy); }
+
+    /* ===== CÁC PHẦN NỘI DUNG BÊN DƯỚI ===== */
+    .section { padding: 88px 24px; }
+    .section-inner { width: min(1120px, 100%); margin: auto; }
+    .section-kicker {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+    .section h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section-intro { color: #587184; line-height: 1.8; max-width: 650px; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+    .feature-card {
+      background: white;
+      padding: 30px;
+      border: 1px solid #e1edf4;
+      box-shadow: 0 12px 35px rgba(15, 66, 96, .06);
+      transition: .25s;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgba(15,66,96,.11); }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: var(--blue); background: #e8f6fc;
+      font-size: 22px; margin-bottom: 22px;
+    }
+    .feature-card h3 { color: var(--navy); font-size: 18px; margin-bottom: 10px; }
+    .feature-card p { color: #60798a; font-size: 14px; line-height: 1.7; }
+    .feature-card a { display: inline-block; color: var(--blue); font-size: 12px; font-weight: 700; margin-top: 20px; }
+
+    .quote-band {
+      padding: 65px 24px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(120deg, #073354, #087db5);
+    }
+    .quote-band p {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(25px, 3.5vw, 42px);
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.35;
+    }
+    .quote-band span { display: block; margin-top: 18px; font-size: 10px; letter-spacing: 2px; opacity: .75; }
+
+    footer { background: #06263f; color: white; padding: 34px 24px; }
+    .footer-inner {
+      width: min(1120px, 100%); margin: auto;
+      display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      font-size: 12px; color: rgba(255,255,255,.75);
+    }
+
+    @media (max-width: 850px) {
+      .navbar { min-height: 78px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 78px; left: 0; right: 0;
+        padding: 20px; background: rgba(5, 39, 64, .97);
+        flex-direction: column; align-items: stretch; gap: 20px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px 0; }
+      .hero-content { grid-template-columns: 1fr; gap: 30px; padding-top: 100px; }
+      .hero-side { padding-bottom: 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .navbar, .hero-content { width: calc(100% - 34px); }
+      .brand { min-width: 0; }
+      .brand-name { font-size: 12px; }
+      h1 { font-size: 48px; }
+      .hero { min-height: 850px; }
+      .hero-content { min-height: 770px; padding-bottom: 45px; }
+      .actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================
+       HƯỚNG DẪN CHỈNH SỬA NHANH:
+       1. Đổi tên website: tìm "HỌC TỐT 12" và thay bằng tên của bạn.
+       2. Đổi logo: thay đường dẫn trong src="logo-cua-ban.png".
+          Nếu chưa có logo, xóa thẻ img và giữ phần brand-mark.
+       3. Đổi ảnh nền: tìm "background-image" trong .hero và thay URL ảnh.
+       4. Đổi nội dung: sửa tiêu đề, mô tả và các thẻ feature-card.
+       5. Đổi màu: sửa các biến trong :root ở đầu CSS.
+       ========================================================= -->
+
+  <header class="hero" id="trang-chu">
+    <nav class="navbar">
+      <a class="brand" href="#trang-chu" aria-label="Trang chủ">
+        <!-- LOGO: tải logo lên cùng thư mục với index.html rồi thay tên file bên dưới -->
+        <!-- Ví dụ: <img src="logo.png" alt="Logo website"> -->
+        <div class="brand-mark">HT12</div>
+        <div>
+          <div class="brand-name">HỌC TỐT 12</div>
+          <div class="brand-sub">LEARN • GROW • SUCCEED</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰ MENU</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#trang-chu">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#mon-hoc">Môn học</a>
+        <a href="#on-thi">Ôn thi</a>
+        <a href="#lien-he" class="nav-cta">Liên hệ ↗</a>
+      </div>
+    </nav>
+
+    <main class="hero-content">
+      <div>
+        <div class="eyebrow">HỌC TỐT 12 &nbsp; — &nbsp; YOUR LEARNING SPACE</div>
+        <!-- TIÊU ĐỀ CHÍNH: thay nội dung trong thẻ h1 -->
+        <h1>Chinh phục tri thức, <em>kiến tạo tương lai.</em></h1>
+        <div class="hero-bottom">
+          <span>Không gian học tập dành cho học sinh lớp 12</span>
+          <a href="#gioi-thieu">Cuộn để khám phá ↓</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <!-- MÔ TẢ NGẮN: thay đoạn văn này -->
+        <p>Đồng hành cùng bạn trên hành trình học tập và ôn thi. Tổng hợp kiến thức, tài liệu và bài luyện tập trong một không gian dễ sử dụng.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#mon-hoc">Khám phá môn học</a>
+          <a class="btn" href="#on-thi">Bắt đầu ôn tập</a>
+        </div>
+      </aside>
+    </main>
+  </header>
+
+  <section class="section" id="gioi-thieu">
+    <div class="section-inner">
+      <div class="section-kicker">WELCOME TO HỌC TỐT 12</div>
+      <h2>Học tập thông minh hơn mỗi ngày.</h2>
+      <p class="section-intro">Đây là nơi bạn có thể tìm thấy tài liệu học tập, hệ thống kiến thức trọng tâm và các hoạt động luyện tập hỗ trợ quá trình ôn thi cuối cấp.</p>
+    </div>
+  </section>
+
+  <section class="section" id="mon-hoc" style="background:#edf7fc; padding-top:20px;">
+    <div class="section-inner">
+      <div class="section-kicker">LEARNING CATEGORIES</div>
+      <h2>Khám phá không gian học tập.</h2>
+      <p class="section-intro">Bạn có thể đổi tên, mô tả và đường dẫn của từng thẻ theo nội dung website nhóm mình.</p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">📘</div>
+          <h3>Kho tài liệu</h3>
+          <p>Tổng hợp đề cương, bài học, sơ đồ tư duy và tài liệu tham khảo.</p>
+          <a href="#">KHÁM PHÁ ↗</a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">✏️</div>
+          <h3>Luyện tập trắc nghiệm</h3>
+          <p>Ôn luyện kiến thức qua câu hỏi trắc nghiệm và bài tập theo chủ đề.</p>
+          <a href="#">BẮT ĐẦU ↗</a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Kế hoạch ôn thi</h3>
+          <p>Sắp xếp nội dung ôn tập và theo dõi tiến độ học tập của bạn.</p>
+          <a href="#">TÌM HIỂU ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band" id="on-thi">
+    <p>“Mỗi ngày tiến bộ một chút, mỗi nỗ lực đều đưa bạn đến gần mục tiêu.”</p>
+    <span>HỌC TỐT 12 — CÙNG BẠN VƯƠN TỚI TƯƠNG LAI</span>
+  </section>
+
+  <footer id="lien-he">
+    <div class="footer-inner">
+      <span>© 2026 HỌC TỐT 12 — SẢN PHẨM NHÓM 5</span>
+      <span>Email: thay-email-cua-ban@example.com</span>
+      <span>Thiết kế với tinh thần Blue Education</span>
+    </div>
+  </footer>
+
+  <script>
+    // Menu thu gọn trên điện thoại
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Tự đóng menu sau khi chọn một mục
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
